@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://VOTRE-DOMAINE.com/</loc>
-    <lastmod>2026-06-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://la-massane.vercel.app/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://la-massane.vercel.app/images/la-massane-longere-jardin-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/vallon-coucher-de-soleil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/facade-longere-normande-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/plateau-fruits-de-mer-jardin-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/jardin-table-pique-nique-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/chambre-lit-double-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/salle-a-manger-colombages-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/cuisine-equipee-ilot-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/cuisine-poutres-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/canape-vue-vallon-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/salon-colombages-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/cheminee-ouverte-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://la-massane.vercel.app/images/coin-musique-1600.webp</image:loc></image:image>
   </url>
 </urlset>

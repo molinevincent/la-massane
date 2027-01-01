@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://VOTRE-DOMAINE.com/sitemap.xml
+Sitemap: https://la-massane.vercel.app/sitemap.xml

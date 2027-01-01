@@ -1,10 +1,7 @@
 {
-  "name": "villa-les-oliviers",
-  "version": "1.0.0",
+  "name": "la-massane",
+  "version": "2.0.0",
   "private": true,
-  "description": "Site de location de la Villa Les Oliviers",
-  "type": "module",
-  "dependencies": {
-    "resend": "^4.0.0"
-  }
+  "description": "Site de location de La Massane",
+  "type": "module"
 }
