@@ -21,4 +21,21 @@
 
 ## Changer les tarifs
 
-Dans `public/app.js` : `PRICE_DEFAULT`, `CLEANING` et `MIN_NIGHTS`. Le prix affiché dans `public/index.html` se change à part.
+Dans `lib/tarifs.js` uniquement. Chaque année, ajoutez une ligne dans `annees` et les périodes spéciales. Le texte « À partir de 250 € » est dans `public/index.html` (2 endroits), et dans `public/en/`, `public/nl/` et `public/de/` (`index.html`, 2 endroits chacun).
+
+## Langues
+
+Le français est dans `public/`, l'anglais dans `public/en/`, le néerlandais dans `public/nl/`, l'allemand dans `public/de/`. Une information changée dans une langue est à changer dans les quatre. Les messages du calendrier et du formulaire sont en haut de `public/app.js`, les erreurs d'envoi dans `lib/langues.js`.
+
+## Offre week-end
+
+Le séjour minimum et le supplément sont dans `lib/tarifs.js` (`nuitsMin`, `supplementWeekend`). Les prix 575 et 665 € sont aussi écrits dans les quatre pages d'accueil et les quatre pages « week-end » : à changer avec les tarifs.
+
+L'offre est fermée pendant les vacances scolaires et les week-ends prolongés. Ces dates sont dans la liste `sansWeekend`, une ligne par période : supprimez une ligne pour rouvrir l'offre, ajoutez-en une pour la fermer.
+
+## À revoir chaque année
+
+- Les tarifs (`lib/tarifs.js`).
+- Les dates sans offre week-end (`sansWeekend` et `weekendsJusquAu`, dans `lib/tarifs.js`), dès que le ministère publie l'année scolaire suivante. Calendrier 2027-2028 déjà saisi.
+- La taxe de séjour (`public/app.js`, chercher « 5.5 »), selon le guide de l'hébergeur de Terre d'Auge.
+- Les pages « événements 2027 », dans les quatre langues.
