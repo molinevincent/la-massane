@@ -37,6 +37,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Veuillez sélectionner vos dates dans le calendrier.' });
   }
 
+  // Nombre de voyageurs : 8 adultes maximum, 12 personnes maximum (au-delà de 10 : sur demande)
+  const adults   = Number(body.adults);
+  const children = Number(body.children || 0);
+  if (!Number.isInteger(adults) || adults < 1 || adults > 8) {
+    return res.status(400).json({ error: "Merci d'indiquer le nombre d'adultes (de 1 à 8)." });
+  }
+  if (!Number.isInteger(children) || children < 0 || adults + children > 12) {
+    return res.status(400).json({ error: 'La maison accueille 12 personnes au maximum.' });
+  }
+  const total = adults + children;
+
   // Destinataires
   const to = [process.env.OWNER_EMAIL_1, process.env.OWNER_EMAIL_2].filter(Boolean);
   console.log('[reserver] to:', JSON.stringify(to));
@@ -63,6 +74,7 @@ Email     : ${email}
 Téléphone : ${phone || '—'}
 Arrivée   : ${checkin}
 Départ    : ${checkout}
+Voyageurs : ${total} (adultes : ${adults}, enfants : ${children})${total > 10 ? ' — plus de 10 personnes, à valider' : ''}
 
 Message :
 ${message || '(aucun)'}
@@ -70,6 +82,11 @@ ${message || '(aucun)'}
 ---
 IP : ${req.headers['x-forwarded-for'] || 'inconnue'}`
     });
+    // Resend ne lève pas d'exception en cas d'échec : il renvoie l'erreur dans result.error
+    if (result.error || !result.data?.id) {
+      console.error('[reserver] email refusé par Resend:', JSON.stringify(result.error));
+      return res.status(502).json({ error: "Votre demande n'a pas pu être envoyée. Merci de réessayer dans quelques minutes." });
+    }
     console.log('[reserver] succès, id Resend:', result?.data?.id);
     return res.status(200).json({ ok: true });
   } catch (err) {
