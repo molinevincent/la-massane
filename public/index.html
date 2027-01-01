@@ -409,13 +409,13 @@
         <img src="/photos/01-vallon-sunset.jpg" alt="Vue sur le vallon et les pommiers au coucher du soleil" loading="lazy" />
       </div>
       <div class="cell">
-        <img src="/photos/06-cuisine.jpg" alt="Cuisine équipée avec îlot central et poutres apparentes" loading="lazy" />
+        <img src="/photos/06-cuisine.jpg" alt="Chambre avec lit double" loading="lazy" />
       </div>
       <div class="cell">
-        <img src="/photos/08-salon-colombage.jpg" alt="Salon avec colombages et vue sur le jardin" loading="lazy" />
+        <img src="/photos/08-salon-colombage.jpg" alt="Cuisine équipée avec îlot central et poutres apparentes" loading="lazy" />
       </div>
       <div class="cell cell-more" id="showMore">
-        <img src="/photos/03-terrasse-jardin.jpg" alt="Terrasse et jardin au coucher du soleil" loading="lazy" />
+        <img src="/photos/03-terrasse-jardin.jpg" alt="Façade de La Massane vue depuis le jardin" loading="lazy" />
       </div>
     </div>
 
@@ -441,28 +441,28 @@
       <h2 class="section-title">Les espaces</h2>
       <div class="spaces-grid">
         <div class="space-card">
-          <img src="/photos/06-cuisine.jpg" alt="Cuisine équipée" loading="lazy" />
+          <img src="/photos/08-salon-colombage.jpg" alt="Cuisine équipée avec îlot central" loading="lazy" />
           <div class="space-card-body">
             <h3>Partie chaumière · Chambre parentale avec salle d'eau et salon</h3>
             <p>Belle cuisine équipée lumineuse avec îlot, poutres apparentes et carreaux de ciment. Une chambre en duplex avec 4 lits simples + lit tiroir, salle d'eau (douche, WC).</p>
           </div>
         </div>
         <div class="space-card">
-          <img src="/photos/09-salon-vue.jpg" alt="Salon avec vue sur le vallon" loading="lazy" />
+          <img src="/photos/12-chambre-lits-simples.jpg" alt="Cheminée ouverte en brique et pierre" loading="lazy" />
           <div class="space-card-body">
             <h3>Partie brique · Cuisine et chambre enfants en duplex avec salle d'eau</h3>
             <p>Confort moderne avec sol chauffant et double vitrage. Salon-salle à manger avec cheminée ouverte, WC indépendant, chambre parentale avec lit double et salle d'eau attenante.</p>
           </div>
         </div>
         <div class="space-card">
-          <img src="/photos/10-salle-manger.jpg" alt="Salle à manger colombages" loading="lazy" />
+          <img src="/photos/10-salle-manger.jpg" alt="Canapé près d'une fenêtre avec vue dégagée" loading="lazy" />
           <div class="space-card-body">
             <h3>Partie ardoise · Salon TV, 2 chambres</h3>
             <p>Salon avec poêle et coin multimédia, une chambre RDC (2 lits simples), une chambre à l'étage (1 lit double), salle de bain et WC.</p>
           </div>
         </div>
         <div class="space-card">
-          <img src="/photos/05-apero-terrasse.jpg" alt="Terrasse et jardin" loading="lazy" />
+          <img src="/photos/05-apero-terrasse.jpg" alt="Table de pique-nique dans le jardin au coucher du soleil" loading="lazy" />
           <div class="space-card-body">
             <h3>Jardin privatif 3 300 m²</h3>
             <p>Vue dégagée sur le vallon et les champs de pommiers. Deux espaces terrasses (graviers) pour manger ou se détendre. Parking pour 3 véhicules.</p>
@@ -527,7 +527,7 @@
     <section class="section" id="reserver">
       <h2 class="section-title">Disponibilités & réservation</h2>
       <p style="font-size:14px; color:var(--ink-soft); margin-bottom:24px;">
-        Cliquez sur une date d'arrivée, puis une date de départ. Séjour minimum : 2 nuits.
+        Cliquez sur une date d'arrivée, puis une date de départ. Séjour minimum : 2 nuits. Le calendrier est indicatif : la disponibilité vous est confirmée en réponse à votre demande.
       </p>
       <div class="booking-layout">
 
@@ -554,7 +554,7 @@
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0;">
             <div>
-              <select id="fAdults" name="adults" required style="width:100%">
+              <select id="fAdults" name="adults" form="bookForm" required style="width:100%">
                 <option value="0" selected>Adultes</option>
                 <option value="1">1 adulte</option>
                 <option value="2">2 adultes</option>
@@ -567,7 +567,7 @@
               </select>
             </div>
             <div>
-              <select id="fChildren" name="children" style="width:100%">
+              <select id="fChildren" name="children" form="bookForm" style="width:100%">
                 <option value="0" selected>0 enfant</option>
                 <option value="1">1 enfant</option>
                 <option value="2">2 enfants</option>
@@ -828,8 +828,11 @@
       if(!payload.name || !payload.email){
         showMsg("Merci d'indiquer votre nom et votre email.", false); return;
       }
-      if(!payload.adults){
+      if(Number(payload.adults) < 1){
         showMsg("Merci d'indiquer le nombre d'adultes.", false); return;
+      }
+      if(Number(payload.adults) + Number(payload.children) > 12){
+        showMsg("La maison accueille 12 personnes au maximum.", false); return;
       }
 
       btn.disabled    = true;
@@ -862,17 +865,17 @@
     var PHOTOS = [
       { src: "/photos/14-exterieur-2.jpg",     alt: "La Massane, longère normande vue depuis le jardin" },
       { src: "/photos/01-vallon-sunset.jpg",   alt: "Vue sur le vallon et les pommiers au coucher du soleil" },
-      { src: "/photos/03-terrasse-jardin.jpg", alt: "Terrasse et jardin au coucher du soleil" },
-      { src: "/photos/04-jardin-arbre.jpg",    alt: "Jardin privatif avec grand arbre" },
-      { src: "/photos/05-apero-terrasse.jpg",  alt: "Apéritif en terrasse avec vue sur le vallon" },
-      { src: "/photos/06-cuisine.jpg",         alt: "Cuisine équipée avec îlot central" },
-      { src: "/photos/07-cuisine-2.jpg",       alt: "Cuisine, second angle" },
-      { src: "/photos/08-salon-colombage.jpg", alt: "Salon avec colombages et vue jardin" },
-      { src: "/photos/09-salon-vue.jpg",       alt: "Coin lecture avec vue sur le vallon" },
-      { src: "/photos/10-salle-manger.jpg",    alt: "Salle à manger dans la partie colombage" },
-      { src: "/photos/11-chambre-double.jpg",  alt: "Chambre parentale avec lit double" },
-      { src: "/photos/12-chambre-lits-simples.jpg", alt: "Chambre mansardée avec lits simples" },
-      { src: "/photos/13-chambre-superposes.jpg",   alt: "Chambre avec lits superposés" },
+      { src: "/photos/03-terrasse-jardin.jpg", alt: "Façade de La Massane vue depuis le jardin" },
+      { src: "/photos/04-jardin-arbre.jpg",    alt: "Plateau de fruits de mer servi dans le jardin" },
+      { src: "/photos/05-apero-terrasse.jpg",  alt: "Table de pique-nique dans le jardin au coucher du soleil" },
+      { src: "/photos/06-cuisine.jpg",         alt: "Chambre avec lit double" },
+      { src: "/photos/07-cuisine-2.jpg",       alt: "Salle à manger avec grande table en bois et colombages" },
+      { src: "/photos/08-salon-colombage.jpg", alt: "Cuisine équipée avec îlot central et poutres apparentes" },
+      { src: "/photos/09-salon-vue.jpg",       alt: "Cuisine, second angle" },
+      { src: "/photos/10-salle-manger.jpg",    alt: "Canapé près d'une fenêtre avec vue dégagée" },
+      { src: "/photos/11-chambre-double.jpg",  alt: "Salon avec canapés et colombages" },
+      { src: "/photos/12-chambre-lits-simples.jpg", alt: "Cheminée ouverte en brique et pierre" },
+      { src: "/photos/13-chambre-superposes.jpg",   alt: "Fauteuil et guitare devant une baie à colombages" },
     ];
     var lbIdx = 0;
     var lb = document.getElementById("lightbox");
@@ -888,7 +891,6 @@
     }
     function closeLb(){ lb.classList.remove("open"); }
 
-    document.getElementById("showMore").addEventListener("click", function(){ openLb(4); });
     document.getElementById("lbClose").addEventListener("click", closeLb);
     document.getElementById("lbPrev").addEventListener("click", function(){ openLb(lbIdx-1); });
     document.getElementById("lbNext").addEventListener("click", function(){ openLb(lbIdx+1); });
@@ -901,8 +903,10 @@
     });
 
     /* Clic sur les cellules de la galerie principale */
-    var cells = document.querySelectorAll(".gallery-grid .cell:not(.cell-more)");
-    cells.forEach(function(cell, i){
+    var cells = document.querySelectorAll(".gallery-grid .cell");
+    cells.forEach(function(cell){
+      var src = cell.querySelector("img").getAttribute("src");
+      var i = Math.max(0, PHOTOS.findIndex(function(p){ return p.src === src; }));
       cell.style.cursor = "pointer";
       cell.addEventListener("click", function(){ openLb(i); });
     });
