@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:chemin((?!api/).*)",
+      "has": [{ "type": "host", "value": "la-massane.vercel.app" }],
+      "destination": "https://www.la-massane-normandie.fr/:chemin*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

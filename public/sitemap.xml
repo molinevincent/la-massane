@@ -1,132 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://la-massane.vercel.app/</loc>
+    <loc>https://www.la-massane-normandie.fr/</loc>
     <lastmod>2027-01-01</lastmod>
-    <image:image><image:loc>https://la-massane.vercel.app/images/chaumiere-jardin-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/salon-canapes-colombages-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/chambre-tete-de-lit-jaune-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/cuisine-equipee-ilot-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/facade-terrasse-table-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/salon-cheminee-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/salle-a-manger-grande-table-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/salon-poele-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/canape-vue-jardin-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/chambre-colombages-noirs-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/chambre-deux-lits-simples-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/chambre-deux-lits-simples-porte-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/cuisine-poutres-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/jardin-balancoire-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/la-massane-longere-jardin-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/vallon-coucher-de-soleil-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://la-massane.vercel.app/images/plateau-fruits-de-mer-jardin-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/chaumiere-jardin-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/salon-canapes-colombages-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/chambre-tete-de-lit-jaune-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/cuisine-equipee-ilot-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/facade-terrasse-table-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/salon-cheminee-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/salle-a-manger-grande-table-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/salon-poele-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/canape-vue-jardin-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/chambre-colombages-noirs-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/chambre-deux-lits-simples-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/chambre-deux-lits-simples-porte-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/cuisine-poutres-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/jardin-balancoire-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/la-massane-longere-jardin-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/vallon-coucher-de-soleil-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.la-massane-normandie.fr/images/plateau-fruits-de-mer-jardin-1600.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/</loc>
-    <lastmod>2027-01-01</lastmod>
-  </url>
-  <url>
-    <loc>https://la-massane.vercel.app/nl/</loc>
+    <loc>https://www.la-massane-normandie.fr/en/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/week-end-normandie-deauville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/de/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/normandy-weekend-deauville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/week-end-normandie-deauville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/nl/weekend-normandie-deauville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/en/normandy-weekend-deauville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/wochenende-normandie-deauville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/weekend-normandie-deauville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/plages-du-debarquement.html</loc>
+    <loc>https://www.la-massane-normandie.fr/de/wochenende-normandie-deauville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/d-day-beaches.html</loc>
+    <loc>https://www.la-massane-normandie.fr/plages-du-debarquement.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/nl/landingsstranden-normandie.html</loc>
+    <loc>https://www.la-massane-normandie.fr/en/d-day-beaches.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/landungsstraende-normandie.html</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/landingsstranden-normandie.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/deauville-trouville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/de/landungsstraende-normandie.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/deauville-trouville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/deauville-trouville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/nl/deauville-trouville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/en/deauville-trouville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/deauville-trouville.html</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/deauville-trouville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/honfleur.html</loc>
+    <loc>https://www.la-massane-normandie.fr/de/deauville-trouville.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/honfleur.html</loc>
+    <loc>https://www.la-massane-normandie.fr/honfleur.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/nl/honfleur.html</loc>
+    <loc>https://www.la-massane-normandie.fr/en/honfleur.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/honfleur.html</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/honfleur.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/pays-d-auge-cidre-fromages.html</loc>
+    <loc>https://www.la-massane-normandie.fr/de/honfleur.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/pays-d-auge-cider-cheese.html</loc>
+    <loc>https://www.la-massane-normandie.fr/pays-d-auge-cidre-fromages.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/nl/pays-d-auge-cider-kaas.html</loc>
+    <loc>https://www.la-massane-normandie.fr/en/pays-d-auge-cider-cheese.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/pays-d-auge-cidre-kaese.html</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/pays-d-auge-cider-kaas.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/evenements-normandie-2027.html</loc>
+    <loc>https://www.la-massane-normandie.fr/de/pays-d-auge-cidre-kaese.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/en/normandy-events-2027.html</loc>
+    <loc>https://www.la-massane-normandie.fr/evenements-normandie-2027.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/nl/evenementen-normandie-2027.html</loc>
+    <loc>https://www.la-massane-normandie.fr/en/normandy-events-2027.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://la-massane.vercel.app/de/veranstaltungen-normandie-2027.html</loc>
+    <loc>https://www.la-massane-normandie.fr/nl/evenementen-normandie-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.la-massane-normandie.fr/de/veranstaltungen-normandie-2027.html</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

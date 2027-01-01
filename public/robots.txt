@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://la-massane.vercel.app/sitemap.xml
+Sitemap: https://www.la-massane-normandie.fr/sitemap.xml
