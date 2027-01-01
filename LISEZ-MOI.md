@@ -29,6 +29,8 @@ Le français est dans `public/`, l'anglais dans `public/en/`, le néerlandais da
 
 ## Offre week-end
 
+La liste des week-ends encore libres et les étoiles du calendrier se mettent à jour toutes seules : `lib/weekends.js` les calcule à partir des plannings et de `lib/tarifs.js`. Si un planning ne peut pas être lu, la liste est remplacée par un message.
+
 Le séjour minimum et le supplément sont dans `lib/tarifs.js` (`nuitsMin`, `supplementWeekend`). Les prix 575 et 665 € sont aussi écrits dans les quatre pages d'accueil et les quatre pages « week-end » : à changer avec les tarifs.
 
 L'offre est fermée pendant les vacances scolaires et les week-ends prolongés. Ces dates sont dans la liste `sansWeekend`, une ligne par période : supprimez une ligne pour rouvrir l'offre, ajoutez-en une pour la fermer.

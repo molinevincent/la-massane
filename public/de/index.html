@@ -166,31 +166,10 @@
       -webkit-font-smoothing: antialiased;
     }
     img { display: block; max-width: 100%; height: auto; }
-    section, .gallery-grid { scroll-margin-top: 76px; }
+    
     a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
-
-    /* ===== HEADER ===== */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(245,242,236,0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    header .inner { display: flex; align-items: center; justify-content: space-between; height: 62px; }
-    .brand { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
-    .brand-tagline { font-size: 11px; color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; }
-    nav { display: flex; align-items: center; gap: 6px; }
-    nav a { font-size: 14px; color: var(--ink-soft); padding: 6px 10px; border-radius: 6px; transition: color .15s; }
-    nav a:hover { color: var(--ink); }
-    .cta-nav {
-      background: var(--green); color: #fff !important;
-      padding: 8px 18px; border-radius: 999px; font-weight: 500;
-      transition: background .15s;
-    }
-    .cta-nav:hover { background: var(--green-dk) !important; }
 
     /* ===== HERO ===== */
     .hero { padding: 52px 0 28px; }
@@ -395,9 +374,6 @@
 
     /* ===== RESPONSIVE MOBILE (≤ 600px) ===== */
     @media (max-width: 600px) {
-      /* Header */
-      nav a:not(.cta-nav) { display: none; }
-      .brand-name { font-size: 18px; }
 
       /* Hero */
       .hero { padding: 28px 0 20px; }
@@ -464,14 +440,102 @@
       .equip-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 28px; }
     }
-  </style>
+  
+/* Couleurs fixes : le site reste clair, même si l'appareil ou l'application est en mode sombre */
+html{color-scheme:only light}
+:where(button,input,select,textarea){color:#252018}
+::placeholder{color:#6a6254;opacity:1}
+/* ===== MENU COMMUN ===== */
+.entete{position:sticky;top:0;z-index:100;background:#f5f2ec;border-bottom:1px solid #e0d9cc;max-width:none;margin:0;padding:0}
+.entete .barre{position:relative;max-width:1100px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:8px}
+.entete a{text-decoration:none;color:#5d5648;font:15px/1.3 'Inter',system-ui,sans-serif}
+.entete .brand{margin-right:auto;display:flex;flex-direction:column;line-height:1.1;color:#252018}
+.entete .brand b{font:500 22px/1.1 'Playfair Display',serif;letter-spacing:-.01em}
+.entete .brand span{font-size:11px;color:#6a6254;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.entete nav{display:flex;align-items:center;gap:2px}
+.entete nav a{display:block;padding:10px;border-radius:6px}
+.entete nav a:hover{color:#252018;text-decoration:underline;text-underline-offset:4px}
+.entete nav a[aria-current]{color:#252018;font-weight:600}
+.entete nav .langues{display:none}
+.entete .cta-nav{background:#3d5a3e;color:#fff;padding:11px 18px;border-radius:999px;font-weight:500;white-space:nowrap}
+.entete .cta-nav:hover{background:#2a3f2b}
+.entete #menuBtn{display:none;width:auto;margin:0;background:#fff;color:#252018;border:1px solid #b9b09f;border-radius:999px;padding:10px 14px;font:500 15px/1.3 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:820px){.entete .barre{padding:0 16px}.entete #menuBtn{display:block}
+.entete nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #e0d9cc;box-shadow:0 12px 20px rgba(37,32,24,.14);padding:6px 16px 14px;max-height:calc(100vh - 62px);overflow-y:auto}
+.entete nav.ouvert{display:block}
+.entete nav a{padding:13px 4px;font-size:17px;border-bottom:1px solid #eee8dc;border-radius:0}
+.entete nav .langues{display:flex;justify-content:flex-start;gap:4px;padding:8px 0 0}.entete nav .langues a{font-size:15px;padding:10px 12px 10px 4px;border:0}}
+@media(max-width:480px){.entete .brand span{display:none}.entete .brand b{font-size:20px;white-space:nowrap}}
+@media(max-width:360px){.entete .barre{gap:6px}.entete .cta-nav{padding:11px 13px}.entete #menuBtn{padding:10px 11px}}
+
+/* ===== WEEK-ENDS LIBRES ===== */
+#listeWeekends{margin:18px 0}.we-info{font-size:15px;color:#6a6254;margin:0 0 12px}
+.we-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.we-liste li{margin:0}
+.we-carte{display:grid;grid-template-columns:1fr auto;gap:2px 10px;height:100%;align-content:start;background:#fff;border:1px solid #d9b98d;border-radius:12px;padding:14px 16px;color:#252018;text-decoration:none;font-size:15px;line-height:1.45}
+.we-carte:hover{border-color:#3d5a3e;box-shadow:0 0 0 1px #3d5a3e}
+.we-dates{grid-column:1/-1;font-weight:500}.we-prix{font:500 20px/1.3 'Playfair Display',serif;font-variant-numeric:lining-nums;color:#2a3f2b;grid-column:1/-1}.we-total{grid-column:1/-1;font-size:13px;color:#6a6254}
+.we-choisir{grid-column:1/-1;margin-top:4px;color:#2a3f2b;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.we-bouton{width:auto;margin:12px 0 0;background:#fff;color:#2a3f2b;border:1px solid #3d5a3e;border-radius:999px;padding:10px 18px;font:500 15px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}
+.we-info .we-bouton{margin:4px 0}
+.fil{font-size:14px;margin:0 0 18px;color:#6a6254}
+
+    /* Week-ends de l'offre dans le calendrier : fond, étoile et liste sous le mois */
+    .cal-day { position: relative; color: var(--ink); font-family: inherit; }
+    .cal-day span { font-size: 18px; font-weight: 600; line-height: 1.15; }
+    .cal-day small { font-size: 12px; color: #4f483b; }
+    .cal-day.blocked { color: #6a6151; }
+    .cal-day.blocked span { font-weight: 400; }
+    .cal-day.edge { color: #fff; }
+    .cal-day.edge small { color: #fff; }
+    @media (max-width: 600px) { .cal-day { min-height: 46px; } .cal-day span { font-size: 17px; } .cal-day small { font-size: 11px; } }
+    .cal-day.we { background: #fbefdc; border-color: #c17f3a; }
+    .cal-day.we::after { content: "★"; position: absolute; top: 1px; right: 2px; font-size: 10px; line-height: 1.2; color: #8b4a1a; }
+    .cal-day.we.inrange { background: #dce8dc; }
+    .cal-day.we.edge { background: var(--green); border-color: var(--green); }
+    .cal-day.we.edge::after { color: #fff; }
+    @media (max-width: 400px) { .cal-day span { font-size: 15px; } .cal-day.we::after { font-size: 8px; top: 0; right: 1px; } }
+    .leg-etoile { color: #8b4a1a; margin-right: 4px; }
+    .cal-weekends { margin-top: 14px; font-size: 14px; color: var(--ink-soft); }
+    .cal-weekends button { display: block; width: 100%; margin-top: 8px; text-align: left; background: #fbefdc; border: 1px solid #c17f3a; border-radius: 8px; padding: 11px 14px; font: inherit; color: var(--ink); cursor: pointer; }
+    .cal-weekends button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+    #demande { outline: none; }
+    .summary-row, .summary-total { gap: 12px; }
+    .summary-row span + span, .summary-total span + span { white-space: nowrap; }
+
+/* ===== ACCESSIBILITÉ ===== */
+html{scroll-padding-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:8px;top:-100px;z-index:200;background:#252018;color:#fff;padding:12px 18px;border-radius:0 0 8px 8px;text-decoration:none}.saut:focus{top:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8b4a1a;outline-offset:2px}
+main:focus,#demande:focus,#listeWeekends:focus,.form-msg:focus,#etat:focus{outline:none}
+[aria-invalid="true"]{border-color:#a3401f!important;border-width:2px!important}
+.entete .barre{min-height:62px;height:auto;padding-top:4px;padding-bottom:4px}
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:480px){.entete .barre{flex-wrap:wrap}h1{hyphens:auto}}
+@media(max-width:600px){.large thead{display:table-header-group;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.large td[data-t]::before{content:attr(data-t) " "!important}}
+
+    .hero-eyebrow { color: #86490f; }
+    .dow-row, .cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .field label, .etiquette { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .field input, .field textarea, .booking-panel select { border-color: #857b6b; }
+    .field input:focus, .field textarea:focus { outline: 3px solid #8b4a1a; outline-offset: 2px; box-shadow: none; }
+    .gallery-grid .cell-more:focus-visible { outline-offset: -5px; outline-color: #fff; }
+    #lightbox button:focus-visible { outline-color: #fff; }
+    #lightbox .lb-counter { color: #fff; }
+    .cal-day .sr-only, .cal-day.blocked .sr-only { visibility: visible; }
+    .cal-day.we::after { content: "★" / ""; }
+    .cal-nav button { width: 44px; height: 44px; border-color: #857b6b; }
+    @media (max-width: 600px) { html { scroll-padding-bottom: 96px; } }
+</style>
 </head>
 <body>
+<a class="saut" href="#contenu">Zum Inhalt springen</a>
 <div class="langues" role="navigation" aria-label="Sprache wählen"><a href="/" lang="fr" hreflang="fr">Français</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/nl/" lang="nl" hreflang="nl">Nederlands</a><a href="/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></div>
 
     <div id="lightbox" tabindex="-1" role="dialog" aria-label="Fotogalerie" aria-modal="true">
     <button class="lb-close" id="lbClose" aria-label="Schließen">✕</button>
     <img id="lbImg" alt="" />
+    <p class="sr-only" id="lbAnnonce" role="status"></p>
     <div class="lb-controls">
       <button id="lbPrev" aria-label="Vorheriges Foto">←</button>
       <span class="lb-counter" id="lbCounter">1 / 14</span>
@@ -479,22 +543,22 @@
     </div>
   </div>
 
-    <header>
-    <div class="wrap inner">
-      <a href="/de/" class="brand">
-        <span class="brand-name">La Massane</span>
-        <span class="brand-tagline">Pays d'Auge · Normandie</span>
-      </a>
-      <nav aria-label="Hauptnavigation">
-        <a href="#la-maison">Das Haus</a>
-        <a href="#equipements">Ausstattung</a>
-        <a href="#alentours">Umgebung</a>
-        <a href="#reserver" class="cta-nav">Buchen</a>
-      </nav>
-    </div>
-  </header>
+    <header class="entete">
+  <div class="barre">
+    <a href="/de/" class="brand"><b>La Massane</b><span>Pays d'Auge · Normandie</span></a>
+    <nav id="menu" aria-label="Hauptnavigation">
+      <a href="/de/" aria-current="page">Startseite</a>
+      <a href="#la-maison">Das Haus</a>
+      <a href="/de/wochenende-normandie-deauville.html">Wochenenden</a>
+      <a href="#alentours">Die Region</a>
+      <div class="langues" role="group" aria-label="Sprache wählen"><a href="/" lang="fr" hreflang="fr">Français</a><a href="/en/" lang="en" hreflang="en">English</a><a href="/nl/" lang="nl" hreflang="nl">Nederlands</a><a href="/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></div>
+    </nav>
+    <a href="#reserver" class="cta-nav">Buchen</a>
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button>
+  </div>
+</header>
 
-  <main class="wrap">
+  <main class="wrap" id="contenu" tabindex="-1">
 
         <div class="hero">
       <p class="hero-eyebrow">Ferienhaus · Englesqueville-en-Auge · Calvados</p>
@@ -503,11 +567,11 @@
         Im Herzen des Pays d'Auge empfängt Sie La Massane mitten im Grünen, mit Blick auf Felder voller Apfelbäume. Hier kommen Sie zur Ruhe, und die lebhaften Orte der Normandie sind nah.
       </p>
       <div class="hero-meta">
-        <span class="pill">👥 10 bis 12 Gäste</span>
-        <span class="pill">🛏 6 Schlafzimmer</span>
-        <span class="pill">🛁 3 Bäder</span>
-        <span class="pill">🌿 3.300 m² Garten</span>
-        <span class="pill">📍 Deauville 9 km · Honfleur 12 km</span>
+        <span class="pill"><span aria-hidden="true">👥</span> 10 bis 12 Gäste</span>
+        <span class="pill"><span aria-hidden="true">🛏</span> 6 Schlafzimmer</span>
+        <span class="pill"><span aria-hidden="true">🛁</span> 3 Bäder</span>
+        <span class="pill"><span aria-hidden="true">🌿</span> 3.300 m² Garten</span>
+        <span class="pill"><span aria-hidden="true">📍</span> Deauville 9 km · Honfleur 12 km</span>
       </div>
     </div>
 
@@ -583,27 +647,27 @@
       <h2 class="section-title">Hausordnung</h2>
       <div class="rules-grid">
         <div class="rule-item">
-          <span class="rule-icon">🕔</span>
+          <span class="rule-icon" aria-hidden="true">🕔</span>
           <div><span class="rule-label">Anreise</span><span class="rule-value">Ab 17 Uhr (Wochenendangebot: Freitag ab 12 Uhr)</span></div>
         </div>
         <div class="rule-item">
-          <span class="rule-icon">🕙</span>
+          <span class="rule-icon" aria-hidden="true">🕙</span>
           <div><span class="rule-label">Abreise</span><span class="rule-value">Vor 10 Uhr (Wochenendangebot: Sonntag 18 Uhr)</span></div>
         </div>
         <div class="rule-item">
-          <span class="rule-icon">👥</span>
+          <span class="rule-icon" aria-hidden="true">👥</span>
           <div><span class="rule-label">Belegung</span><span class="rule-value">10 bis 12 Gäste, darunter höchstens 8 Erwachsene</span></div>
         </div>
         <div class="rule-item">
-          <span class="rule-icon">🚬</span>
+          <span class="rule-icon" aria-hidden="true">🚬</span>
           <div><span class="rule-label">Nichtraucher</span><span class="rule-value">Rauchen im Haus nicht gestattet</span></div>
         </div>
         <div class="rule-item">
-          <span class="rule-icon">🐾</span>
+          <span class="rule-icon" aria-hidden="true">🐾</span>
           <div><span class="rule-label">Haustiere</span><span class="rule-value">Auf Anfrage, ohne Aufpreis</span></div>
         </div>
         <div class="rule-item">
-          <span class="rule-icon">🛏</span>
+          <span class="rule-icon" aria-hidden="true">🛏</span>
           <div><span class="rule-label">Wäsche inklusive</span><span class="rule-value">Bettwäsche und Handtücher vorhanden (Betten von 2023)</span></div>
         </div>
       </div>
@@ -612,27 +676,27 @@
         <section class="section" id="equipements">
       <h2 class="section-title">Ausstattung</h2>
       <div class="equip-grid">
-        <div class="equip-item"><span class="equip-icon">🔥</span>Offener Kamin</div>
-        <div class="equip-item"><span class="equip-icon">🪵</span>Holzofen</div>
-        <div class="equip-item"><span class="equip-icon">🍳</span>Voll ausgestattete Küche</div>
-        <div class="equip-item"><span class="equip-icon">🫙</span>Kochinsel</div>
-        <div class="equip-item"><span class="equip-icon">📶</span>WLAN</div>
-        <div class="equip-item"><span class="equip-icon">📺</span>Fernseher</div>
-        <div class="equip-item"><span class="equip-icon">🌡️</span>Fußbodenheizung (Cottage-Teil)</div>
-        <div class="equip-item"><span class="equip-icon">🪟</span>Doppelverglasung</div>
-        <div class="equip-item"><span class="equip-icon">🧺</span>Waschmaschine und Trockner</div>
-        <div class="equip-item"><span class="equip-icon">🅿️</span>Parkplatz für 3 Autos</div>
-        <div class="equip-item"><span class="equip-icon">🌿</span>Privater Garten, 3.300 m²</div>
-        <div class="equip-item"><span class="equip-icon">🪑</span>2 Terrassen</div>
-        <div class="equip-item"><span class="equip-icon">🛏</span>Bettwäsche und Handtücher inklusive</div>
-        <div class="equip-item"><span class="equip-icon">👶</span>Babybett mit Matratze, Hochstuhl, Babywanne</div>
-        <div class="equip-item"><span class="equip-icon">🏓</span>Tischtennisplatte</div>
-        <div class="equip-item"><span class="equip-icon">🎯</span>Dartspiel</div>
-        <div class="equip-item"><span class="equip-icon">⚽</span>Fußballtore</div>
-        <div class="equip-item"><span class="equip-icon">🌳</span>Schaukel</div>
-        <div class="equip-item"><span class="equip-icon">🍖</span>Grill</div>
-        <div class="equip-item"><span class="equip-icon">🍽️</span>Geschirrspüler</div>
-        <div class="equip-item"><span class="equip-icon">🎸</span>Medien- und Musikecke</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🔥</span>Offener Kamin</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🪵</span>Holzofen</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🍳</span>Voll ausgestattete Küche</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🫙</span>Kochinsel</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">📶</span>WLAN</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">📺</span>Fernseher</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🌡️</span>Fußbodenheizung (Cottage-Teil)</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🪟</span>Doppelverglasung</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🧺</span>Waschmaschine und Trockner</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🅿️</span>Parkplatz für 3 Autos</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🌿</span>Privater Garten, 3.300 m²</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🪑</span>2 Terrassen</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🛏</span>Bettwäsche und Handtücher inklusive</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">👶</span>Babybett mit Matratze, Hochstuhl, Babywanne</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🏓</span>Tischtennisplatte</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🎯</span>Dartspiel</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">⚽</span>Fußballtore</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🌳</span>Schaukel</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🍖</span>Grill</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🍽️</span>Geschirrspüler</div>
+        <div class="equip-item"><span class="equip-icon" aria-hidden="true">🎸</span>Medien- und Musikecke</div>
       </div>
     </section>
 
@@ -674,7 +738,9 @@
         <section class="section" id="week-end">
       <h2 class="section-title">Wochenendangebot</h2>
       <p class="desc-body">Reisen Sie am Freitag ab 12 Uhr an und am Sonntag um 18 Uhr ab. Der Preis beträgt zwei Nächte plus 15 %: 575 € oder 665 € je nach Zeitraum. Endreinigung und Kurtaxe kommen hinzu. Nicht während der französischen Schulferien und an langen Wochenenden.</p>
-      <p class="desc-body" style="margin-top:12px;"><a class="lien" href="#reserver">Ein Wochenende wählen</a> · <a class="lien" href="/de/wochenende-normandie-deauville.html">Programm und Preise für das Wochenende</a></p>
+      <p class="desc-body" style="margin-top:12px;"><a class="lien" href="/de/wochenende-normandie-deauville.html">Programm und Preise für das Wochenende</a></p>
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:500;margin-top:24px;">Noch freie Wochenenden</h3>
+      <div id="listeWeekends" role="region" tabindex="-1" aria-label="Noch freie Wochenenden" data-accueil="/de/" data-contact="/de/contact.html"><p class="we-info">Freie Wochenenden werden gesucht…</p><noscript>Aktivieren Sie JavaScript, um die Liste zu sehen, oder schreiben Sie uns.</noscript></div>
     </section>
 
         <section class="section" id="reserver">
@@ -687,26 +753,29 @@
                 <div>
           <div class="cal-nav">
             <button id="prevM" aria-label="Vorheriger Monat">‹</button>
-            <span class="month-label" id="monthLabel"></span>
+            <span class="month-label" id="monthLabel" aria-live="polite"></span>
             <button id="nextM" aria-label="Nächster Monat">›</button>
           </div>
-          <div class="dow-row"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
-          <div class="cal-grid" id="calGrid"></div>
+          <div class="dow-row" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+          <div class="cal-grid" id="calGrid" role="group" aria-labelledby="monthLabel"></div>
           <div class="cal-legend">
             <span><i class="leg-dot" style="background:#fff;border:1px solid var(--line)"></i>Frei</span>
             <span><i class="leg-dot" style="background:#eeebe4"></i>Belegt</span>
             <span><i class="leg-dot" style="background:var(--green)"></i>Ihr Aufenthalt</span>
+            <span><span class="leg-etoile" aria-hidden="true">★</span>Wochenendangebot frei</span>
           </div>
+          <div class="cal-weekends" id="calWeekends"></div>
+          <p style="font-size:14px;margin-top:12px;"><a class="lien" href="#week-end">Alle freien Wochenenden ansehen</a></p>
         </div>
 
-                <div class="booking-panel">
+                <div class="booking-panel" id="demande" tabindex="-1">
           <div class="price-line">Ab 250 €<span style="font-size:16px; font-family:Inter; font-weight:400"> / Nacht</span></div>
           <div class="price-note">Preis je nach Datum, siehe Kalender · Endreinigung: 250 € pro Aufenthalt, zusätzlich</div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:10px; margin:14px 0;">
             <div>
-              <select id="fAdults" aria-label="Anzahl der Erwachsenen" name="adults" form="bookForm" required style="width:100%">
-                <option value="0" selected>Erwachsene</option>
+              <label class="etiquette" for="fAdults">Erwachsene (Pflichtfeld)</label><select id="fAdults" name="adults" form="bookForm" required style="width:100%">
+                <option value="0" selected>Wählen</option>
                 <option value="1">1 Erwachsener</option>
                 <option value="2">2 Erwachsene</option>
                 <option value="3">3 Erwachsene</option>
@@ -718,7 +787,7 @@
               </select>
             </div>
             <div>
-              <select id="fChildren" aria-label="Anzahl der Kinder" name="children" form="bookForm" style="width:100%">
+              <label class="etiquette" for="fChildren">Kinder</label><select id="fChildren" name="children" form="bookForm" style="width:100%">
                 <option value="0" selected>0 Kinder</option>
                 <option value="1">1 Kind</option>
                 <option value="2">2 Kinder</option>
@@ -732,6 +801,7 @@
             </div>
           </div>
 
+          <p class="sr-only" id="annonce" role="status"></p>
           <div id="summaryEmpty" class="empty-state" role="status">Wählen Sie Ihre Daten im Kalender, um den Gesamtpreis zu sehen.</div>
           <div id="summaryFull" class="summary" style="display:none;">
             <div class="summary-row"><span id="rangeLabel"></span><span id="nightsLabel"></span></div>
@@ -742,7 +812,7 @@
             <div class="summary-total"><span>Geschätzter Gesamtpreis</span><span id="totalLabel"></span></div>
           </div>
 
-          <div class="form-msg" id="formMsg" role="status"></div>
+          <div class="form-msg" id="formMsg" role="alert" tabindex="-1"></div>
 
           <form id="bookForm" novalidate>
                         <div class="hp" aria-hidden="true">
@@ -752,11 +822,11 @@
             <input type="hidden" name="checkout" id="fCheckout" />
 
             <div class="form-row">
-              <div class="field"><input type="text" name="name" id="fName" aria-label="Ihr Name" autocomplete="name" maxlength="80" placeholder="Ihr Name" required /></div>
-              <div class="field"><input type="email" name="email" id="fEmail" aria-label="Ihre E-Mail-Adresse" autocomplete="email" maxlength="190" placeholder="Ihre E-Mail-Adresse" required /></div>
+              <div class="field"><label for="fName">Ihr Name (Pflichtfeld)</label><input type="text" name="name" id="fName" autocomplete="name" maxlength="80" required /></div>
+              <div class="field"><label for="fEmail">Ihre E-Mail-Adresse (Pflichtfeld)</label><input type="email" name="email" id="fEmail" autocomplete="email" maxlength="190" required /></div>
             </div>
-            <div class="field"><input type="tel" name="phone" id="fPhone" aria-label="Telefon (freiwillig)" autocomplete="tel" maxlength="40" placeholder="Telefon (freiwillig)" /></div>
-            <div class="field"><textarea name="message" id="fMsg" aria-label="Nachricht" maxlength="1500" rows="3" placeholder="Fragen, weitere Informationen…"></textarea></div>
+            <div class="field"><label for="fPhone">Telefon (optional)</label><input type="tel" name="phone" id="fPhone" autocomplete="tel" maxlength="40" /></div>
+            <div class="field"><label for="fMsg">Nachricht (optional)</label><textarea name="message" id="fMsg" maxlength="1500" rows="3" placeholder="Fragen, weitere Informationen…"></textarea></div>
 
             <button type="submit" class="btn-submit" id="submitBtn">Anfrage senden</button>
             <p class="form-note">Unverbindlich · Antwort innerhalb von 24 Stunden · Zahlung nach Bestätigung</p>
@@ -782,6 +852,8 @@
     </div>
   </footer>
 
+  <script src="/weekends.js" defer></script>
   <script src="/app.js" defer></script>
+<script src="/menu.js" defer></script>
 </body>
 </html>

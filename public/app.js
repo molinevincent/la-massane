@@ -23,6 +23,18 @@
       "wkh": "Offre week-end : arrivée vendredi dès 12 h, départ dimanche à 18 h.",
       "wkm": "Un autre séjour se termine ce vendredi : l'arrivée à 12 h est à confirmer.",
       "wkd": "L'offre week-end n'est pas possible à ces dates, car la maison est prise dès le dimanche soir.",
+      "wec": "Offres week-end libres ce mois-ci :",
+      "wen": "Pas d'offre week-end libre ce mois-ci.",
+      "wea": "offre week-end à",
+      "wep": "Ce week-end n'est plus libre. Choisissez-en un autre dans la liste.",
+      "aNom": "Indiquez votre nom.",
+      "aMel": "Indiquez un email valide, par exemple nom@exemple.fr.",
+      "aDep": "Arrivée : {d}. Choisissez maintenant la date de départ.",
+      "aArr": "arrivée",
+      "aPar": "départ",
+      "aSej": "dans votre séjour",
+      "aTot": "total estimé",
+      "aAu": "au",
       "ph": [
         "Partie chaumière de La Massane et son jardin, avec table et fauteuils en bois",
         "Salon avec canapés, tapis rouge et colombages",
@@ -65,6 +77,18 @@
       "wkh": "Weekend offer: arrive Friday from 12 noon, leave Sunday at 6 pm.",
       "wkm": "Another stay ends on this Friday, so arrival at 12 noon is to be confirmed.",
       "wkd": "The weekend offer is not available on these dates because the house is taken from Sunday evening.",
+      "wec": "Weekend offers available this month:",
+      "wen": "No weekend offer available this month.",
+      "wea": "weekend offer at",
+      "wep": "This weekend is no longer available. Please choose another one from the list.",
+      "aNom": "Please enter your name.",
+      "aMel": "Please enter a valid email, for example name@example.com.",
+      "aDep": "Arrival: {d}. Now choose your departure date.",
+      "aArr": "arrival",
+      "aPar": "departure",
+      "aSej": "within your stay",
+      "aTot": "estimated total",
+      "aAu": "to",
       "ph": [
         "The thatched wing of La Massane and its garden, with wooden table and armchairs",
         "Living room with sofas, red rug and timber frame",
@@ -107,6 +131,18 @@
       "wkh": "Weekendaanbod: aankomst vrijdag vanaf 12.00 uur, vertrek zondag om 18.00 uur.",
       "wkm": "Op deze vrijdag eindigt een ander verblijf. Aankomst om 12.00 uur moeten wij nog bevestigen.",
       "wkd": "Het weekendaanbod is op deze data niet mogelijk, omdat het huis vanaf zondagavond bezet is.",
+      "wec": "Vrije weekendaanbiedingen deze maand:",
+      "wen": "Geen weekendaanbod vrij deze maand.",
+      "wea": "weekendaanbod voor",
+      "wep": "Dit weekend is niet meer vrij. Kies een ander weekend in de lijst.",
+      "aNom": "Vul uw naam in.",
+      "aMel": "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.",
+      "aDep": "Aankomst: {d}. Kies nu uw vertrekdatum.",
+      "aArr": "aankomst",
+      "aPar": "vertrek",
+      "aSej": "tijdens uw verblijf",
+      "aTot": "geschat totaal",
+      "aAu": "tot",
       "ph": [
         "Het rietgedekte deel van La Massane en de tuin, met houten tafel en fauteuils",
         "Woonkamer met banken, rood tapijt en vakwerk",
@@ -149,6 +185,18 @@
       "wkh": "Wochenendangebot: Anreise Freitag ab 12 Uhr, Abreise Sonntag um 18 Uhr.",
       "wkm": "An diesem Freitag endet ein anderer Aufenthalt. Die Anreise um 12 Uhr müssen wir noch bestätigen.",
       "wkd": "Das Wochenendangebot ist an diesen Daten nicht möglich, weil das Haus ab Sonntagabend belegt ist.",
+      "wec": "Freie Wochenendangebote in diesem Monat:",
+      "wen": "Kein Wochenendangebot in diesem Monat frei.",
+      "wea": "Wochenendangebot für",
+      "wep": "Dieses Wochenende ist nicht mehr frei. Bitte wählen Sie ein anderes aus der Liste.",
+      "aNom": "Bitte geben Sie Ihren Namen an.",
+      "aMel": "Bitte geben Sie eine gültige E-Mail-Adresse an, zum Beispiel name@beispiel.de.",
+      "aDep": "Anreise: {d}. Wählen Sie nun das Abreisedatum.",
+      "aArr": "Anreise",
+      "aPar": "Abreise",
+      "aSej": "während Ihres Aufenthalts",
+      "aTot": "geschätzter Gesamtpreis",
+      "aAu": "bis",
       "ph": [
         "Der reetgedeckte Teil von La Massane und der Garten mit Holztisch und Holzsesseln",
         "Wohnzimmer mit Sofas, rotem Teppich und Fachwerk",
@@ -179,6 +227,10 @@
   /* DATES INDISPONIBLES : lues automatiquement sur Airbnb et Abritel (api/calendrier.js).
      Chaque période va de la nuit d'arrivée au jour de départ, qui reste libre. */
   var PERIODES = [];
+
+  /* WEEK-ENDS DE L'OFFRE encore libres, calculés par le serveur (lib/weekends.js).
+     null tant que le planning n'est pas lu en entier : rien n'est alors mis en valeur. */
+  var WEEKENDS = null;
 
   /* ====== Calendrier ====== */
   var today = new Date(); today.setHours(0,0,0,0);
@@ -211,7 +263,45 @@
     return PERIODES.some(function(p){ return k1 < p.fin && k2 > p.debut; });
   }
 
+  function weekendDu(k){ return (WEEKENDS || []).filter(function(w){ return k >= w.debut && k <= w.fin; })[0]; }
+  function enDate(k){ var p = k.split("-"); return new Date(+p[0], p[1]-1, +p[2]); }
+
+  // Sous le calendrier : les week-ends de l'offre du mois affiché, avec leur prix
+  function renderWeekends(){
+    var zone = document.getElementById("calWeekends");
+    zone.textContent = "";
+    if(!WEEKENDS) return;
+    var mois = iso(view).slice(0,7);
+    var liste = WEEKENDS.filter(function(w){ return w.debut.slice(0,7) === mois || w.fin.slice(0,7) === mois; });
+    zone.textContent = liste.length ? T.wec : T.wen;
+    liste.forEach(function(w){
+      var b = document.createElement("button"), f = { weekday: "short", day: "numeric", month: "short" };
+      b.type = "button";
+      b.textContent = "★ "+enDate(w.debut).toLocaleDateString(LOC, f)+" → "+enDate(w.fin).toLocaleDateString(LOC, f)+" · "+euros(w.prix);
+      b.setAttribute("aria-pressed", String(!!(start && end && iso(start) === w.debut && iso(end) === w.fin)));
+      b.setAttribute("data-we", w.debut);
+      b.addEventListener("click", function(){ choisirWeekend(w); });
+      zone.appendChild(b);
+    });
+  }
+
+  function choisirWeekend(w){
+    start = enDate(w.debut); end = enDate(w.fin);
+    view = new Date(start.getFullYear(), start.getMonth(), 1);
+    msg.className = "form-msg";
+    renderCal(); updateSummary();
+  }
+
+  // Le calendrier est redessiné à chaque choix : le clavier doit rester sur le même jour ou le même week-end
   function renderCal(){
+    var actif = document.activeElement, attr = actif && (actif.hasAttribute("data-jour") ? "data-jour" : actif.hasAttribute("data-we") ? "data-we" : "");
+    var valeur = attr && actif.getAttribute(attr);
+    dessiner();
+    var cible = valeur && document.querySelector("["+attr+'="'+valeur+'"]');
+    if(cible) cible.focus({ preventScroll: true });
+  }
+  function dessiner(){
+    renderWeekends();
     document.getElementById("monthLabel").textContent = view.toLocaleDateString(LOC, { month: "long", year: "numeric" }).replace(/^./, function(c){ return c.toUpperCase(); });
     var grid = document.getElementById("calGrid");
     grid.innerHTML = "";
@@ -239,11 +329,19 @@
       btn.className = "cal-day" +
         (blocked ? " blocked" : "") +
         (inRange  ? " inrange" : "") +
-        (isEdge   ? " edge"    : "");
+        (isEdge   ? " edge"    : "") +
+        (!blocked && weekendDu(iso(date)) ? " we" : "");
       var prix = priceOf(date);
-      btn.innerHTML = "<span>"+d+"</span><small>"+(prix ? prix+"€" : "")+"</small>";
+      // Nom lu par les lecteurs d'écran : « 11 juin 2027, vendredi, 290 € la nuit, offre week-end à 665 € »
+      var suite = date.toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }).slice(String(d).length)+", "+date.toLocaleDateString(LOC, { weekday: "long" })+", ";
+      var we = !blocked && weekendDu(iso(date)), etatJour = [];
+      if(start && date.getTime() === start.getTime()) etatJour.push(T.aArr);
+      if(end && date.getTime() === end.getTime()) etatJour.push(T.aPar);
+      if(inRange) etatJour.push(T.aSej);
+      if(we) etatJour.push(T.wea+" "+euros(we.prix));
+      btn.innerHTML = "<span>"+d+"</span><span class='sr-only'>"+suite+(blocked ? T.ind : "")+"</span><small>"+(prix && !blocked ? euros(prix) : "")+"</small><span class='sr-only'>"+(blocked ? "" : " "+(prix ? T.ln : T.pac)+etatJour.map(function(x){ return ", "+x; }).join(""))+"</span>";
       btn.disabled = blocked;
-      btn.setAttribute("aria-label", date.toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" })+", "+(blocked ? T.ind : (prix ? euros(prix)+" "+T.ln : T.pac)));
+      btn.setAttribute("data-jour", iso(date));
       if(isEdge) btn.setAttribute("aria-pressed","true");
       if(!blocked){
         (function(dt){ btn.addEventListener("click", function(){ pick(dt); }); })(date);
@@ -289,13 +387,14 @@
     var emptyEl = document.getElementById("summaryEmpty");
     var fullEl  = document.getElementById("summaryFull");
     var pb = probleme();
-    emptyEl.textContent = pb || VIDE;
+    emptyEl.textContent = pb || (start && !end ? T.aDep.replace("{d}", fmtDate(start)) : VIDE);
     emptyEl.style.color = pb ? "#a3401f" : "";
     if(!start || !end || pb){
       emptyEl.style.display = "block";
       fullEl.style.display  = "none";
       document.getElementById("fCheckin").value  = "";
       document.getElementById("fCheckout").value = "";
+      document.getElementById("annonce").textContent = "";
       return;
     }
     var nights = nbNuits(), sub = 0, connu = true, c = new Date(start);
@@ -334,6 +433,7 @@
       document.getElementById("taxeRow").style.display = "none";
     }
     document.getElementById("totalLabel").textContent  = connu ? euros(Math.round((sub + TARIFS.menage + taxe)*100)/100) : T.ac;
+    document.getElementById("annonce").textContent = fmtDate(start)+" "+T.aAu+" "+fmtDate(end)+", "+T.aTot+" "+document.getElementById("totalLabel").textContent;
     document.getElementById("fCheckin").value  = iso(start);
     document.getElementById("fCheckout").value = iso(end);
   }
@@ -358,9 +458,14 @@
   var btn  = document.getElementById("submitBtn");
   var ENVOYER = btn.textContent;
 
-  function showMsg(text, ok){
+  function showMsg(text, ok, champ){
+    ["fAdults","fName","fEmail"].forEach(function(id){ var c = document.getElementById(id); c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); });
     msg.textContent  = text;
     msg.className    = "form-msg "+(ok ? "ok" : "err");
+    var c = champ && document.getElementById(champ);
+    if(c){ c.setAttribute("aria-invalid", "true"); c.setAttribute("aria-describedby", "formMsg"); }
+    (c || msg).focus({ preventScroll: true });
+    msg.scrollIntoView({ block: "nearest" });
   }
 
   form.addEventListener("submit", async function(e){
@@ -387,14 +492,17 @@
       elapsed:  Date.now() - loadTime
     };
 
-    if(!payload.name || !payload.email){
-      showMsg(T.nom, false); return;
-    }
     if(Number(payload.adults) < 1){
-      showMsg(T.ad, false); return;
+      showMsg(T.ad, false, "fAdults"); return;
+    }
+    if(!payload.name){
+      showMsg(T.aNom, false, "fName"); return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)){
+      showMsg(T.aMel, false, "fEmail"); return;
     }
     if(Number(payload.adults) + Number(payload.children) > 12){
-      showMsg(T.max, false); return;
+      showMsg(T.max, false, "fAdults"); return;
     }
 
     btn.disabled    = true;
@@ -444,7 +552,7 @@
     { src: "/images/vallon-coucher-de-soleil-1600.webp" },
     { src: "/images/plateau-fruits-de-mer-jardin-1600.webp" }
   ];
-  var lbIdx = 0;
+  var lbIdx = 0, avantPhoto = null;
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
 
@@ -453,10 +561,19 @@
     lbImg.src = PHOTOS[lbIdx].src;
     lbImg.alt = T.ph[lbIdx];
     document.getElementById("lbCounter").textContent = (lbIdx+1)+" / "+PHOTOS.length;
+    if(!lb.classList.contains("open")) history.pushState({ photo: true }, "");
+    if(!lb.classList.contains("open")) avantPhoto = document.activeElement;
+    var ouvrait = !lb.classList.contains("open");
     lb.classList.add("open");
-    lb.focus();
+    document.getElementById("lbAnnonce").textContent = (lbIdx+1)+" / "+PHOTOS.length+" : "+T.ph[lbIdx];
+    if(ouvrait) document.getElementById("lbClose").focus();
   }
-  function closeLb(){ lb.classList.remove("open"); }
+  function closeLb(){ if(history.state && history.state.photo) history.back(); else lb.classList.remove("open"); }
+  window.addEventListener("popstate", function(){
+    if(!lb.classList.contains("open")) return;
+    lb.classList.remove("open");
+    if(avantPhoto) avantPhoto.focus({ preventScroll: true });
+  });
 
   document.getElementById("lbClose").addEventListener("click", closeLb);
   document.getElementById("lbPrev").addEventListener("click", function(){ openLb(lbIdx-1); });
@@ -465,6 +582,11 @@
   document.addEventListener("keydown", function(e){
     if(!lb.classList.contains("open")) return;
     if(e.key==="Escape") closeLb();
+    if(e.key==="Tab"){
+      var bt = [].slice.call(lb.querySelectorAll("button")), n = bt.indexOf(document.activeElement);
+      e.preventDefault();
+      bt[(n + (e.shiftKey ? -1 : 1) + bt.length) % bt.length].focus();
+    }
     if(e.key==="ArrowLeft")  openLb(lbIdx-1);
     if(e.key==="ArrowRight") openLb(lbIdx+1);
   });
@@ -504,14 +626,42 @@
   renderCal();
   updateSummary();
 
+  /* ====== Choix d'un week-end dans la liste (weekends.js) ou par un lien ?weekend=AAAA-MM-JJ ====== */
+  function allerA(id){
+    if(location.hash === "#"+id) document.getElementById(id).scrollIntoView(); else location.hash = id;
+    document.getElementById(id).focus({ preventScroll: true });
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("a[data-weekend]");
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var w = weekendDu(a.getAttribute("data-weekend"));
+    if(!w) return;
+    e.preventDefault();
+    choisirWeekend(w);
+    allerA("demande");
+  });
+  var demande = new URLSearchParams(location.search).get("weekend");
+  function ouvrirDemande(){
+    if(!demande || !WEEKENDS) return;
+    var w = WEEKENDS.filter(function(x){ return x.debut === demande; })[0];
+    demande = null;
+    if(w) choisirWeekend(w); else showMsg(T.wep, false);
+    // La liste vient de changer la hauteur de la page : on se replace sur le formulaire
+    if(location.hash === "#demande") document.getElementById("demande").scrollIntoView({ behavior: "instant" });
+  }
+
   /* ====== Dates occupées sur Airbnb et Abritel ====== */
   function chargerDates(){
     fetch("/api/calendrier").then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
       PERIODES = d.periodes; TARIFS = d.tarifs;
+      WEEKENDS = d.etat === "complet" && d.weekends ? d.weekends : null;
       if(start && (end ? rangeHasBlocked(start, end) : isBlocked(start))){ start = end = null; }
       renderCal(); updateSummary();
-    }).catch(function(){ /* le calendrier reste indicatif, le serveur revérifie à l'envoi */ });
+      annoncer(d); ouvrirDemande();
+    }).catch(function(){ annoncer(null); /* le calendrier reste indicatif, le serveur revérifie à l'envoi */ });
   }
+  function annoncer(d){ document.dispatchEvent(new CustomEvent("calendrier:lu", { detail: d })); }
+  document.addEventListener("calendrier:relire", chargerDates);
   chargerDates();
 
 })();

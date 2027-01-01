@@ -31,17 +31,84 @@ button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:8px;backgr
 .tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid #e0d9cc;vertical-align:top}td:first-child{font-weight:500}.km td:nth-child(n+3){white-space:nowrap}
 ul{padding-left:20px}li{margin:6px 0}.sejour{margin:36px 0 10px;background:#fff;border:1px solid #e0d9cc;border-radius:12px;overflow:hidden}.sejour img{display:block;width:100%;height:auto}.sejour div{padding:18px 20px 22px}.sejour h2{margin-top:0}
 .bouton{display:inline-block;background:#3d5a3e;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:500}
-@media(max-width:600px){.large thead{display:none}.large tr{display:block;padding:10px 0;border-bottom:1px solid #e0d9cc}.large td{display:block;border:0;padding:1px 0}.large td:nth-child(n+3){display:inline;white-space:normal;color:#6a6254}.large td:nth-child(4)::before{content:" · "}}</style>
+@media(max-width:600px){.large thead{display:none}.large tr{display:block;padding:10px 0;border-bottom:1px solid #e0d9cc}.large td{display:block;border:0;padding:1px 0}.large td:nth-child(n+3){display:inline;white-space:normal;color:#6a6254}.large td:nth-child(4)::before{content:" · "}}
+/* Couleurs fixes : le site reste clair, même si l'appareil ou l'application est en mode sombre */
+html{color-scheme:only light}
+:where(button,input,select,textarea){color:#252018}
+::placeholder{color:#6a6254;opacity:1}
+/* ===== MENU COMMUN ===== */
+.entete{position:sticky;top:0;z-index:100;background:#f5f2ec;border-bottom:1px solid #e0d9cc;max-width:none;margin:0;padding:0}
+.entete .barre{position:relative;max-width:1100px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:8px}
+.entete a{text-decoration:none;color:#5d5648;font:15px/1.3 'Inter',system-ui,sans-serif}
+.entete .brand{margin-right:auto;display:flex;flex-direction:column;line-height:1.1;color:#252018}
+.entete .brand b{font:500 22px/1.1 'Playfair Display',serif;letter-spacing:-.01em}
+.entete .brand span{font-size:11px;color:#6a6254;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.entete nav{display:flex;align-items:center;gap:2px}
+.entete nav a{display:block;padding:10px;border-radius:6px}
+.entete nav a:hover{color:#252018;text-decoration:underline;text-underline-offset:4px}
+.entete nav a[aria-current]{color:#252018;font-weight:600}
+.entete nav .langues{display:none}
+.entete .cta-nav{background:#3d5a3e;color:#fff;padding:11px 18px;border-radius:999px;font-weight:500;white-space:nowrap}
+.entete .cta-nav:hover{background:#2a3f2b}
+.entete #menuBtn{display:none;width:auto;margin:0;background:#fff;color:#252018;border:1px solid #b9b09f;border-radius:999px;padding:10px 14px;font:500 15px/1.3 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:820px){.entete .barre{padding:0 16px}.entete #menuBtn{display:block}
+.entete nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #e0d9cc;box-shadow:0 12px 20px rgba(37,32,24,.14);padding:6px 16px 14px;max-height:calc(100vh - 62px);overflow-y:auto}
+.entete nav.ouvert{display:block}
+.entete nav a{padding:13px 4px;font-size:17px;border-bottom:1px solid #eee8dc;border-radius:0}
+.entete nav .langues{display:flex;justify-content:flex-start;gap:4px;padding:8px 0 0}.entete nav .langues a{font-size:15px;padding:10px 12px 10px 4px;border:0}}
+@media(max-width:480px){.entete .brand span{display:none}.entete .brand b{font-size:20px;white-space:nowrap}}
+@media(max-width:360px){.entete .barre{gap:6px}.entete .cta-nav{padding:11px 13px}.entete #menuBtn{padding:10px 11px}}
+
+/* ===== WEEK-ENDS LIBRES ===== */
+#listeWeekends{margin:18px 0}.we-info{font-size:15px;color:#6a6254;margin:0 0 12px}
+.we-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.we-liste li{margin:0}
+.we-carte{display:grid;grid-template-columns:1fr auto;gap:2px 10px;height:100%;align-content:start;background:#fff;border:1px solid #d9b98d;border-radius:12px;padding:14px 16px;color:#252018;text-decoration:none;font-size:15px;line-height:1.45}
+.we-carte:hover{border-color:#3d5a3e;box-shadow:0 0 0 1px #3d5a3e}
+.we-dates{grid-column:1/-1;font-weight:500}.we-prix{font:500 20px/1.3 'Playfair Display',serif;font-variant-numeric:lining-nums;color:#2a3f2b;grid-column:1/-1}.we-total{grid-column:1/-1;font-size:13px;color:#6a6254}
+.we-choisir{grid-column:1/-1;margin-top:4px;color:#2a3f2b;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.we-bouton{width:auto;margin:12px 0 0;background:#fff;color:#2a3f2b;border:1px solid #3d5a3e;border-radius:999px;padding:10px 18px;font:500 15px/1.3 'Inter',system-ui,sans-serif;cursor:pointer}
+.we-info .we-bouton{margin:4px 0}
+.fil{font-size:14px;margin:0 0 18px;color:#6a6254}
+
+/* ===== ACCESSIBILITÉ ===== */
+html{scroll-padding-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:8px;top:-100px;z-index:200;background:#252018;color:#fff;padding:12px 18px;border-radius:0 0 8px 8px;text-decoration:none}.saut:focus{top:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8b4a1a;outline-offset:2px}
+main:focus,#demande:focus,#listeWeekends:focus,.form-msg:focus,#etat:focus{outline:none}
+[aria-invalid="true"]{border-color:#a3401f!important;border-width:2px!important}
+.entete .barre{min-height:62px;height:auto;padding-top:4px;padding-bottom:4px}
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:480px){.entete .barre{flex-wrap:wrap}h1{hyphens:auto}}
+@media(max-width:600px){.large thead{display:table-header-group;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.large td[data-t]::before{content:attr(data-t) " "!important}}
+input,textarea{border-color:#857b6b}@media(max-width:600px){.large td[data-t]{display:block!important}}</style>
 </head>
 <body>
+<a class="saut" href="#contenu">Skip to content</a>
 <div class="langues" role="navigation" aria-label="Choose language"><a href="/week-end-normandie-deauville.html" lang="fr" hreflang="fr">Français</a><a href="/en/normandy-weekend-deauville.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/nl/weekend-normandie-deauville.html" lang="nl" hreflang="nl">Nederlands</a><a href="/de/wochenende-normandie-deauville.html" lang="de" hreflang="de">Deutsch</a></div>
-<header><a href="/en/">La Massane</a></header>
-<main>
+<header class="entete">
+  <div class="barre">
+    <a href="/en/" class="brand"><b>La Massane</b><span>Pays d'Auge · Normandy</span></a>
+    <nav id="menu" aria-label="Main navigation">
+      <a href="/en/">Home</a>
+      <a href="/en/#la-maison">The house</a>
+      <a href="/en/normandy-weekend-deauville.html" aria-current="page">Weekends</a>
+      <a href="/en/#alentours">The region</a>
+      <div class="langues" role="group" aria-label="Choose language"><a href="/week-end-normandie-deauville.html" lang="fr" hreflang="fr">Français</a><a href="/en/normandy-weekend-deauville.html" lang="en" hreflang="en" aria-current="page">English</a><a href="/nl/weekend-normandie-deauville.html" lang="nl" hreflang="nl">Nederlands</a><a href="/de/wochenende-normandie-deauville.html" lang="de" hreflang="de">Deutsch</a></div>
+    </nav>
+    <a href="/en/#reserver" class="cta-nav">Book</a>
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+<p class="fil"><a href="/en/">Home</a> › Weekend near Deauville</p>
 <h1>Weekend in Normandy for 10 to 12, near Deauville: offer and ideas</h1>
 <p>At La Massane, the weekend starts on Friday from 12 noon and ends on Sunday at 6 pm. You pay for two nights plus 15%, and you have the house for 54 hours.</p>
+<h2 id="week-ends-libres">Weekends still available</h2>
+<div id="listeWeekends" role="region" tabindex="-1" aria-label="Weekends still available" data-accueil="/en/" data-contact="/en/contact.html"><p class="we-info">Looking for available weekends…</p><noscript>Turn on JavaScript to see the list, or write to us.</noscript></div>
 <h2>Weekend prices</h2>
-<div class="tab"><table class="large"><thead><tr><th>Period</th><th>Price of the house</th><th>With cleaning (€250)</th></tr></thead><tbody><tr><td>Nights at €250</td><td>€575</td><td>€825</td></tr><tr><td>Nights at €290</td><td>€665</td><td>€915</td></tr></tbody></table></div>
-<p>Tourist tax is added to the price. For 10 people, a weekend at €825 comes to €82.50 each. Choose a Friday and then the Sunday in the calendar to see the exact price.</p>
+<div class="tab"><table role="table" class="large"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Period</th><th scope="col" role="columnheader">Price of the house</th><th scope="col" role="columnheader">With cleaning (€250)</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell">Nights at €250</td><td role="cell" data-t="Price of the house:">€575</td><td role="cell" data-t="With cleaning (€250):">€825</td></tr><tr role="row"><td role="cell">Nights at €290</td><td role="cell" data-t="Price of the house:">€665</td><td role="cell" data-t="With cleaning (€250):">€915</td></tr></tbody></table></div>
+<p>Tourist tax is added to the price. For 10 people, a weekend at €825 comes to €82.50 each. Choose a weekend from the list above to see the exact price.</p>
 <h2>Friday: arrive and unwind</h2>
 <p>The ferry port of Le Havre is about 45 minutes away, and Paris about 2 hours 20 without traffic. In the afternoon, Deauville and Trouville are some twenty minutes away for the boardwalk and the fish market.</p>
 <h2>Saturday: Honfleur, then history or cider</h2>
@@ -54,10 +121,13 @@ ul{padding-left:20px}li{margin:6px 0}.sejour{margin:36px 0 10px;background:#fff;
 <li>If another stay ends on the Friday, we will confirm your arrival time so that we can clean the house.</li>
 <li>The offer is not available during French school holidays (in any of the three zones) or on long weekends with a French public holiday.</li>
 <li>For those dates and for all other stays, the minimum is 3 nights.</li>
-<div class="sejour"><img src="/images/salon-cheminee-800.webp" width="800" height="600" alt="Living room with sofas by the large brick and stone fireplace" loading="lazy" /><div><h2>Stay at La Massane</h2><p>A Norman longhouse for 10 to 12 in Englesqueville-en-Auge, with 6 bedrooms and a 3,300 m² garden. You book directly with the owners.</p><a class="bouton" href="/en/#reserver">See dates and prices</a></div></div>
+</ul>
+<div class="sejour"><img src="/images/salon-cheminee-800.webp" width="800" height="600" alt="Living room with sofas by the large brick and stone fireplace" loading="lazy" /><div><h2>Stay at La Massane</h2><p>A Norman longhouse for 10 to 12 in Englesqueville-en-Auge, with 6 bedrooms and a 3,300 m² garden. You book directly with the owners.</p><a class="bouton" href="#week-ends-libres">Choose a weekend</a></div></div>
 <h2>Around the house</h2>
 <ul><li><a href="/en/d-day-beaches.html">D-Day beaches</a></li><li><a href="/en/deauville-trouville.html">Deauville and Trouville</a></li><li><a href="/en/honfleur.html">Honfleur</a></li><li><a href="/en/pays-d-auge-cider-cheese.html">Pays d'Auge</a></li><li><a href="/en/normandy-events-2027.html">Events in 2027</a></li></ul>
 </main>
 <footer><a href="/en/contact.html">Contact us</a> · <a href="/en/legal-notice.html">Legal notice</a> · <a href="/en/privacy.html">Privacy</a></footer>
+<script src="/weekends.js" defer></script>
+<script src="/menu.js" defer></script>
 </body>
 </html>

@@ -31,15 +31,69 @@ button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:8px;backgr
 .tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid #e0d9cc;vertical-align:top}td:first-child{font-weight:500}.km td:nth-child(n+3){white-space:nowrap}
 ul{padding-left:20px}li{margin:6px 0}.sejour{margin:36px 0 10px;background:#fff;border:1px solid #e0d9cc;border-radius:12px;overflow:hidden}.sejour img{display:block;width:100%;height:auto}.sejour div{padding:18px 20px 22px}.sejour h2{margin-top:0}
 .bouton{display:inline-block;background:#3d5a3e;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:500}
-@media(max-width:600px){.large thead{display:none}.large tr{display:block;padding:10px 0;border-bottom:1px solid #e0d9cc}.large td{display:block;border:0;padding:1px 0}.large td:nth-child(n+3){display:inline;white-space:normal;color:#6a6254}.large td:nth-child(4)::before{content:" · "}}</style>
+@media(max-width:600px){.large thead{display:none}.large tr{display:block;padding:10px 0;border-bottom:1px solid #e0d9cc}.large td{display:block;border:0;padding:1px 0}.large td:nth-child(n+3){display:inline;white-space:normal;color:#6a6254}.large td:nth-child(4)::before{content:" · "}}
+/* Couleurs fixes : le site reste clair, même si l'appareil ou l'application est en mode sombre */
+html{color-scheme:only light}
+:where(button,input,select,textarea){color:#252018}
+::placeholder{color:#6a6254;opacity:1}
+/* ===== MENU COMMUN ===== */
+.entete{position:sticky;top:0;z-index:100;background:#f5f2ec;border-bottom:1px solid #e0d9cc;max-width:none;margin:0;padding:0}
+.entete .barre{position:relative;max-width:1100px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:8px}
+.entete a{text-decoration:none;color:#5d5648;font:15px/1.3 'Inter',system-ui,sans-serif}
+.entete .brand{margin-right:auto;display:flex;flex-direction:column;line-height:1.1;color:#252018}
+.entete .brand b{font:500 22px/1.1 'Playfair Display',serif;letter-spacing:-.01em}
+.entete .brand span{font-size:11px;color:#6a6254;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.entete nav{display:flex;align-items:center;gap:2px}
+.entete nav a{display:block;padding:10px;border-radius:6px}
+.entete nav a:hover{color:#252018;text-decoration:underline;text-underline-offset:4px}
+.entete nav a[aria-current]{color:#252018;font-weight:600}
+.entete nav .langues{display:none}
+.entete .cta-nav{background:#3d5a3e;color:#fff;padding:11px 18px;border-radius:999px;font-weight:500;white-space:nowrap}
+.entete .cta-nav:hover{background:#2a3f2b}
+.entete #menuBtn{display:none;width:auto;margin:0;background:#fff;color:#252018;border:1px solid #b9b09f;border-radius:999px;padding:10px 14px;font:500 15px/1.3 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:820px){.entete .barre{padding:0 16px}.entete #menuBtn{display:block}
+.entete nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #e0d9cc;box-shadow:0 12px 20px rgba(37,32,24,.14);padding:6px 16px 14px;max-height:calc(100vh - 62px);overflow-y:auto}
+.entete nav.ouvert{display:block}
+.entete nav a{padding:13px 4px;font-size:17px;border-bottom:1px solid #eee8dc;border-radius:0}
+.entete nav .langues{display:flex;justify-content:flex-start;gap:4px;padding:8px 0 0}.entete nav .langues a{font-size:15px;padding:10px 12px 10px 4px;border:0}}
+@media(max-width:480px){.entete .brand span{display:none}.entete .brand b{font-size:20px;white-space:nowrap}}
+@media(max-width:360px){.entete .barre{gap:6px}.entete .cta-nav{padding:11px 13px}.entete #menuBtn{padding:10px 11px}}
+.fil{font-size:14px;margin:0 0 18px;color:#6a6254}
+/* ===== ACCESSIBILITÉ ===== */
+html{scroll-padding-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:8px;top:-100px;z-index:200;background:#252018;color:#fff;padding:12px 18px;border-radius:0 0 8px 8px;text-decoration:none}.saut:focus{top:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8b4a1a;outline-offset:2px}
+main:focus,#demande:focus,#listeWeekends:focus,.form-msg:focus,#etat:focus{outline:none}
+[aria-invalid="true"]{border-color:#a3401f!important;border-width:2px!important}
+.entete .barre{min-height:62px;height:auto;padding-top:4px;padding-bottom:4px}
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:480px){.entete .barre{flex-wrap:wrap}h1{hyphens:auto}}
+@media(max-width:600px){.large thead{display:table-header-group;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.large td[data-t]::before{content:attr(data-t) " "!important}}
+input,textarea{border-color:#857b6b}</style>
 </head>
 <body>
+<a class="saut" href="#contenu">Naar de inhoud</a>
 <div class="langues" role="navigation" aria-label="Taal kiezen"><a href="/evenements-normandie-2027.html" lang="fr" hreflang="fr">Français</a><a href="/en/normandy-events-2027.html" lang="en" hreflang="en">English</a><a href="/nl/evenementen-normandie-2027.html" lang="nl" hreflang="nl" aria-current="page">Nederlands</a><a href="/de/veranstaltungen-normandie-2027.html" lang="de" hreflang="de">Deutsch</a></div>
-<header><a href="/nl/">La Massane</a></header>
-<main>
+<header class="entete">
+  <div class="barre">
+    <a href="/nl/" class="brand"><b>La Massane</b><span>Pays d'Auge · Normandië</span></a>
+    <nav id="menu" aria-label="Hoofdnavigatie">
+      <a href="/nl/">Home</a>
+      <a href="/nl/#la-maison">Het huis</a>
+      <a href="/nl/weekend-normandie-deauville.html">Weekends</a>
+      <a href="/nl/#alentours" aria-current="true">De regio</a>
+      <div class="langues" role="group" aria-label="Taal kiezen"><a href="/evenements-normandie-2027.html" lang="fr" hreflang="fr">Français</a><a href="/en/normandy-events-2027.html" lang="en" hreflang="en">English</a><a href="/nl/evenementen-normandie-2027.html" lang="nl" hreflang="nl" aria-current="page">Nederlands</a><a href="/de/veranstaltungen-normandie-2027.html" lang="de" hreflang="de">Deutsch</a></div>
+    </nav>
+    <a href="/nl/#reserver" class="cta-nav">Boeken</a>
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+<p class="fil"><a href="/nl/">Home</a> › Evenementen in 2027</p>
 <h1>Evenementen Normandië 2027 bij Deauville en Honfleur</h1>
 <p>2027 is een bijzonder jaar in Normandië. De regio viert dat Willem de Veroveraar duizend jaar geleden werd geboren, en de grote zeilschepen keren terug naar Rouen. Dit zijn de evenementen binnen bereik van La Massane.</p>
-<div class="tab"><table class="large"><thead><tr><th>Data 2027</th><th>Evenement</th><th>Plaats en afstand</th></tr></thead><tbody><tr><td>20 t/m 27 februari</td><td><a href="https://www.normandie-cabourg-paysdauge-tourisme.fr/en/a-faire/culture/guillaume-le-conquerant/millenium-2027/" rel="noopener">Les Portes du Millenium</a></td><td>Caen, avondshow in de Abbaye aux Dames, ongeveer 60 km</td></tr><tr><td>15 t/m 17 mei</td><td><a href="https://www.explore-calvados.com/en/highlight/sailors-festival-in-honfleur/" rel="noopener">Zeeliedenfeest (Fête des marins)</a></td><td>Honfleur, ongeveer 12 km</td></tr><tr><td>29 mei t/m 13 juni</td><td><a href="https://en.normandie-tourisme.fr/highlight/anniversary-dday-battle-of-normandy/" rel="noopener">D-Day Festival</a></td><td>Landingsstranden, 40 min tot 1 uur 40 min</td></tr><tr><td>6 juni</td><td><a href="https://en.normandie-tourisme.fr/highlight/anniversary-dday-battle-of-normandy/" rel="noopener">Internationale ceremonie, 83e herdenking</a></td><td>Colleville-Montgomery, ongeveer 1 uur</td></tr><tr><td>13 en 14 juni</td><td><a href="https://www.normandie-cabourg-paysdauge-tourisme.fr/en/a-faire/culture/guillaume-le-conquerant/millenium-2027/" rel="noopener">De Odyssee van de Noormannen</a></td><td>Dives-sur-Mer, vikingschepen, ongeveer 27 km</td></tr><tr><td>17 t/m 27 juni</td><td><a href="https://www.france.fr/nl/evenement/de-armada-van-rouen/" rel="noopener">Armada van Rouen</a></td><td>Rouen, grote zeilschepen, ongeveer 90 km</td></tr><tr><td>3 t/m 12 september</td><td><a href="https://www.festival-deauville.com/en/" rel="noopener">Festival van de Amerikaanse film</a></td><td>Deauville, ongeveer 9 km</td></tr><tr><td>Herfst, datum nog niet bekend</td><td><a href="https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/" rel="noopener">Terugkeer van het Tapijt van Bayeux</a></td><td>Bayeux, ongeveer 1 uur 5 min</td></tr></tbody></table></div>
+<div class="tab"><table role="table" class="large"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Data 2027</th><th scope="col" role="columnheader">Evenement</th><th scope="col" role="columnheader">Plaats en afstand</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell">20 t/m 27 februari</td><td role="cell"><a href="https://www.normandie-cabourg-paysdauge-tourisme.fr/en/a-faire/culture/guillaume-le-conquerant/millenium-2027/" rel="noopener">Les Portes du Millenium</a></td><td role="cell">Caen, avondshow in de Abbaye aux Dames, ongeveer 60 km</td></tr><tr role="row"><td role="cell">15 t/m 17 mei</td><td role="cell"><a href="https://www.explore-calvados.com/en/highlight/sailors-festival-in-honfleur/" rel="noopener">Zeeliedenfeest (Fête des marins)</a></td><td role="cell">Honfleur, ongeveer 12 km</td></tr><tr role="row"><td role="cell">29 mei t/m 13 juni</td><td role="cell"><a href="https://en.normandie-tourisme.fr/highlight/anniversary-dday-battle-of-normandy/" rel="noopener">D-Day Festival</a></td><td role="cell">Landingsstranden, 40 min tot 1 uur 40 min</td></tr><tr role="row"><td role="cell">6 juni</td><td role="cell"><a href="https://en.normandie-tourisme.fr/highlight/anniversary-dday-battle-of-normandy/" rel="noopener">Internationale ceremonie, 83e herdenking</a></td><td role="cell">Colleville-Montgomery, ongeveer 1 uur</td></tr><tr role="row"><td role="cell">13 en 14 juni</td><td role="cell"><a href="https://www.normandie-cabourg-paysdauge-tourisme.fr/en/a-faire/culture/guillaume-le-conquerant/millenium-2027/" rel="noopener">De Odyssee van de Noormannen</a></td><td role="cell">Dives-sur-Mer, vikingschepen, ongeveer 27 km</td></tr><tr role="row"><td role="cell">17 t/m 27 juni</td><td role="cell"><a href="https://www.france.fr/nl/evenement/de-armada-van-rouen/" rel="noopener">Armada van Rouen</a></td><td role="cell">Rouen, grote zeilschepen, ongeveer 90 km</td></tr><tr role="row"><td role="cell">3 t/m 12 september</td><td role="cell"><a href="https://www.festival-deauville.com/en/" rel="noopener">Festival van de Amerikaanse film</a></td><td role="cell">Deauville, ongeveer 9 km</td></tr><tr role="row"><td role="cell">Herfst, datum nog niet bekend</td><td role="cell"><a href="https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/" rel="noopener">Terugkeer van het Tapijt van Bayeux</a></td><td role="cell">Bayeux, ongeveer 1 uur 5 min</td></tr></tbody></table></div>
 <p>Data gecontroleerd op 1 januari 2027 bij toeristenbureaus, organisatoren en de pers. Ze kunnen veranderen. Volg de link van het evenement voordat u boekt.</p>
 <h2>Het hele jaar: duizend jaar Willem</h2>
 <p>Willem werd rond 1027 geboren in Falaise. In Dives-sur-Mer verzamelde hij de vloot waarmee hij in 1066 Engeland ging veroveren. In de hele regio zijn er tentoonstellingen en voorstellingen. Het <a href="https://www.millenium.fr/en" rel="noopener">officiële programma</a> wordt in de loop van het jaar aangevuld.</p>
@@ -52,5 +106,6 @@ ul{padding-left:20px}li{margin:6px 0}.sejour{margin:36px 0 10px;background:#fff;
 <ul><li><a href="/nl/weekend-normandie-deauville.html">Weekend bij Deauville</a></li><li><a href="/nl/landingsstranden-normandie.html">Landingsstranden</a></li><li><a href="/nl/deauville-trouville.html">Deauville en Trouville</a></li><li><a href="/nl/honfleur.html">Honfleur</a></li><li><a href="/nl/pays-d-auge-cider-kaas.html">Pays d'Auge</a></li></ul>
 </main>
 <footer><a href="/nl/contact.html">Contact</a> · <a href="/nl/juridische-informatie.html">Juridische informatie</a> · <a href="/nl/privacy.html">Privacy</a></footer>
+<script src="/menu.js" defer></script>
 </body>
 </html>

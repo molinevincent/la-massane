@@ -31,16 +31,70 @@ button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:8px;backgr
 .tab{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid #e0d9cc;vertical-align:top}td:first-child{font-weight:500}.km td:nth-child(n+3){white-space:nowrap}
 ul{padding-left:20px}li{margin:6px 0}.sejour{margin:36px 0 10px;background:#fff;border:1px solid #e0d9cc;border-radius:12px;overflow:hidden}.sejour img{display:block;width:100%;height:auto}.sejour div{padding:18px 20px 22px}.sejour h2{margin-top:0}
 .bouton{display:inline-block;background:#3d5a3e;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:500}
-@media(max-width:600px){.large thead{display:none}.large tr{display:block;padding:10px 0;border-bottom:1px solid #e0d9cc}.large td{display:block;border:0;padding:1px 0}.large td:nth-child(n+3){display:inline;white-space:normal;color:#6a6254}.large td:nth-child(4)::before{content:" · "}}</style>
+@media(max-width:600px){.large thead{display:none}.large tr{display:block;padding:10px 0;border-bottom:1px solid #e0d9cc}.large td{display:block;border:0;padding:1px 0}.large td:nth-child(n+3){display:inline;white-space:normal;color:#6a6254}.large td:nth-child(4)::before{content:" · "}}
+/* Couleurs fixes : le site reste clair, même si l'appareil ou l'application est en mode sombre */
+html{color-scheme:only light}
+:where(button,input,select,textarea){color:#252018}
+::placeholder{color:#6a6254;opacity:1}
+/* ===== MENU COMMUN ===== */
+.entete{position:sticky;top:0;z-index:100;background:#f5f2ec;border-bottom:1px solid #e0d9cc;max-width:none;margin:0;padding:0}
+.entete .barre{position:relative;max-width:1100px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:8px}
+.entete a{text-decoration:none;color:#5d5648;font:15px/1.3 'Inter',system-ui,sans-serif}
+.entete .brand{margin-right:auto;display:flex;flex-direction:column;line-height:1.1;color:#252018}
+.entete .brand b{font:500 22px/1.1 'Playfair Display',serif;letter-spacing:-.01em}
+.entete .brand span{font-size:11px;color:#6a6254;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.entete nav{display:flex;align-items:center;gap:2px}
+.entete nav a{display:block;padding:10px;border-radius:6px}
+.entete nav a:hover{color:#252018;text-decoration:underline;text-underline-offset:4px}
+.entete nav a[aria-current]{color:#252018;font-weight:600}
+.entete nav .langues{display:none}
+.entete .cta-nav{background:#3d5a3e;color:#fff;padding:11px 18px;border-radius:999px;font-weight:500;white-space:nowrap}
+.entete .cta-nav:hover{background:#2a3f2b}
+.entete #menuBtn{display:none;width:auto;margin:0;background:#fff;color:#252018;border:1px solid #b9b09f;border-radius:999px;padding:10px 14px;font:500 15px/1.3 'Inter',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:820px){.entete .barre{padding:0 16px}.entete #menuBtn{display:block}
+.entete nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #e0d9cc;box-shadow:0 12px 20px rgba(37,32,24,.14);padding:6px 16px 14px;max-height:calc(100vh - 62px);overflow-y:auto}
+.entete nav.ouvert{display:block}
+.entete nav a{padding:13px 4px;font-size:17px;border-bottom:1px solid #eee8dc;border-radius:0}
+.entete nav .langues{display:flex;justify-content:flex-start;gap:4px;padding:8px 0 0}.entete nav .langues a{font-size:15px;padding:10px 12px 10px 4px;border:0}}
+@media(max-width:480px){.entete .brand span{display:none}.entete .brand b{font-size:20px;white-space:nowrap}}
+@media(max-width:360px){.entete .barre{gap:6px}.entete .cta-nav{padding:11px 13px}.entete #menuBtn{padding:10px 11px}}
+.fil{font-size:14px;margin:0 0 18px;color:#6a6254}
+/* ===== ACCESSIBILITÉ ===== */
+html{scroll-padding-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:8px;top:-100px;z-index:200;background:#252018;color:#fff;padding:12px 18px;border-radius:0 0 8px 8px;text-decoration:none}.saut:focus{top:0}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #8b4a1a;outline-offset:2px}
+main:focus,#demande:focus,#listeWeekends:focus,.form-msg:focus,#etat:focus{outline:none}
+[aria-invalid="true"]{border-color:#a3401f!important;border-width:2px!important}
+.entete .barre{min-height:62px;height:auto;padding-top:4px;padding-bottom:4px}
+h1,h2,h3{overflow-wrap:break-word}
+@media(max-width:480px){.entete .barre{flex-wrap:wrap}h1{hyphens:auto}}
+@media(max-width:600px){.large thead{display:table-header-group;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.large td[data-t]::before{content:attr(data-t) " "!important}}
+input,textarea{border-color:#857b6b}</style>
 </head>
 <body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 <div class="langues" role="navigation" aria-label="Choisir la langue"><a href="/plages-du-debarquement.html" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="/en/d-day-beaches.html" lang="en" hreflang="en">English</a><a href="/nl/landingsstranden-normandie.html" lang="nl" hreflang="nl">Nederlands</a><a href="/de/landungsstraende-normandie.html" lang="de" hreflang="de">Deutsch</a></div>
-<header><a href="/">La Massane</a></header>
-<main>
+<header class="entete">
+  <div class="barre">
+    <a href="/" class="brand"><b>La Massane</b><span>Pays d'Auge · Normandie</span></a>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/#la-maison">La maison</a>
+      <a href="/week-end-normandie-deauville.html">Week-ends</a>
+      <a href="/#alentours" aria-current="true">La région</a>
+      <div class="langues" role="group" aria-label="Choisir la langue"><a href="/plages-du-debarquement.html" lang="fr" hreflang="fr" aria-current="page">Français</a><a href="/en/d-day-beaches.html" lang="en" hreflang="en">English</a><a href="/nl/landingsstranden-normandie.html" lang="nl" hreflang="nl">Nederlands</a><a href="/de/landungsstraende-normandie.html" lang="de" hreflang="de">Deutsch</a></div>
+    </nav>
+    <a href="/#reserver" class="cta-nav">Réserver</a>
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+<p class="fil"><a href="/">Accueil</a> › Plages du Débarquement</p>
 <h1>Plages du Débarquement près de Deauville : distances et itinéraires</h1>
 <p>Depuis La Massane, à Englesqueville-en-Auge, les premiers sites du 6 juin 1944 sont à environ 40 minutes de route. Comptez une heure pour Sword et 1 h 40 pour Utah, la plus éloignée.</p>
 <h2>Distances et temps de route</h2>
-<div class="tab"><table class="large km"><thead><tr><th>Site</th><th>À voir</th><th>Distance</th><th>Trajet</th></tr></thead><tbody><tr><td>Batterie de Merville</td><td>Bunkers pris par les parachutistes britanniques dans la nuit du 5 au 6 juin</td><td>36 km</td><td>40 min</td></tr><tr><td>Pegasus Bridge</td><td>Le pont pris par les hommes du major Howard, arrivés en planeur</td><td>41 km</td><td>45 min</td></tr><tr><td>Mémorial de Caen</td><td>Musée sur la Seconde Guerre mondiale</td><td>58 km</td><td>45 min</td></tr><tr><td>Sword, Colleville-Montgomery</td><td>Secteur britannique</td><td>68 km</td><td>1 h</td></tr><tr><td>Juno, Courseulles-sur-Mer</td><td>Secteur canadien et Centre Juno Beach</td><td>74 km</td><td>1 h 05</td></tr><tr><td>Bayeux</td><td>Vieille ville et cimetière militaire britannique</td><td>84 km</td><td>1 h 05</td></tr><tr><td>Gold, Arromanches</td><td>Vestiges du port artificiel et musée du Débarquement</td><td>93 km</td><td>1 h 15</td></tr><tr><td>Batterie de Longues-sur-Mer</td><td>Canons allemands encore en place</td><td>95 km</td><td>1 h 15</td></tr><tr><td>Omaha, Colleville-sur-Mer</td><td>Cimetière américain, plus de 9 300 tombes</td><td>108 km</td><td>1 h 20</td></tr><tr><td>Pointe du Hoc</td><td>Falaise prise par les Rangers américains</td><td>113 km</td><td>1 h 25</td></tr><tr><td>Utah, Sainte-Marie-du-Mont</td><td>Secteur américain et musée du Débarquement</td><td>142 km</td><td>1 h 40</td></tr></tbody></table></div>
+<div class="tab"><table role="table" class="large km"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Site</th><th scope="col" role="columnheader">À voir</th><th scope="col" role="columnheader">Distance</th><th scope="col" role="columnheader">Trajet</th></tr></thead><tbody role="rowgroup"><tr role="row"><td role="cell">Batterie de Merville</td><td role="cell">Bunkers pris par les parachutistes britanniques dans la nuit du 5 au 6 juin</td><td role="cell">36 km</td><td role="cell">40 min</td></tr><tr role="row"><td role="cell">Pegasus Bridge</td><td role="cell">Le pont pris par les hommes du major Howard, arrivés en planeur</td><td role="cell">41 km</td><td role="cell">45 min</td></tr><tr role="row"><td role="cell">Mémorial de Caen</td><td role="cell">Musée sur la Seconde Guerre mondiale</td><td role="cell">58 km</td><td role="cell">45 min</td></tr><tr role="row"><td role="cell">Sword, Colleville-Montgomery</td><td role="cell">Secteur britannique</td><td role="cell">68 km</td><td role="cell">1 h</td></tr><tr role="row"><td role="cell">Juno, Courseulles-sur-Mer</td><td role="cell">Secteur canadien et Centre Juno Beach</td><td role="cell">74 km</td><td role="cell">1 h 05</td></tr><tr role="row"><td role="cell">Bayeux</td><td role="cell">Vieille ville et cimetière militaire britannique</td><td role="cell">84 km</td><td role="cell">1 h 05</td></tr><tr role="row"><td role="cell">Gold, Arromanches</td><td role="cell">Vestiges du port artificiel et musée du Débarquement</td><td role="cell">93 km</td><td role="cell">1 h 15</td></tr><tr role="row"><td role="cell">Batterie de Longues-sur-Mer</td><td role="cell">Canons allemands encore en place</td><td role="cell">95 km</td><td role="cell">1 h 15</td></tr><tr role="row"><td role="cell">Omaha, Colleville-sur-Mer</td><td role="cell">Cimetière américain, plus de 9 300 tombes</td><td role="cell">108 km</td><td role="cell">1 h 20</td></tr><tr role="row"><td role="cell">Pointe du Hoc</td><td role="cell">Falaise prise par les Rangers américains</td><td role="cell">113 km</td><td role="cell">1 h 25</td></tr><tr role="row"><td role="cell">Utah, Sainte-Marie-du-Mont</td><td role="cell">Secteur américain et musée du Débarquement</td><td role="cell">142 km</td><td role="cell">1 h 40</td></tr></tbody></table></div>
 <p>Calcul au plus rapide avec le service d'itinéraires de l'IGN, sans les bouchons, depuis le centre d'Englesqueville-en-Auge.</p>
 <h2>Une demi-journée : les premières heures du Jour J</h2>
 <p>Commencez par la batterie de Merville, puis rejoignez le mémorial Pegasus à Ranville. Les deux sites racontent l'action des troupes aéroportées britanniques, avant l'arrivée des bateaux.</p>
@@ -55,5 +109,6 @@ ul{padding-left:20px}li{margin:6px 0}.sejour{margin:36px 0 10px;background:#fff;
 <ul><li><a href="/week-end-normandie-deauville.html">Week-end près de Deauville</a></li><li><a href="/deauville-trouville.html">Deauville et Trouville</a></li><li><a href="/honfleur.html">Honfleur</a></li><li><a href="/pays-d-auge-cidre-fromages.html">Pays d'Auge</a></li><li><a href="/evenements-normandie-2027.html">Événements 2027</a></li></ul>
 </main>
 <footer><a href="/contact.html">Nous écrire</a> · <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a></footer>
+<script src="/menu.js" defer></script>
 </body>
 </html>
